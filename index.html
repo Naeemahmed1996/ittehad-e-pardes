@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتحادِ پردیس</title>
+<meta name="description" content="اتحادِ پردیس کمیٹی کی تفصیل دیکھنے کے لیے">
+<meta name="theme-color" content="#0b5e3e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اتحادِ پردیس">
+<meta name="application-name" content="اتحادِ پردیس">
+<link rel="icon" type="image/png" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(180deg, #eaf6ef 0%, #ffffff 70%);
+    color: #123528;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px 56px;
+  }
+  main { width: 100%; max-width: 480px; text-align: center; }
+  .icon {
+    width: 112px; height: 112px;
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(11,94,62,.25);
+  }
+  h1 { font-size: 2.4rem; line-height: 1.9; margin: 10px 0 0; color: #0b5e3e; }
+  .sub { font-size: 1.15rem; line-height: 2; margin: 0 0 26px; color: #33584a; }
+  .open {
+    display: block;
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    background: #0b7a4a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 2;
+    padding: 14px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(11,122,74,.35);
+  }
+  .open:active { background: #095f39; }
+  body.opened { padding: 0; display: block; background: #fff; }
+  body.opened main { display: none; }
+  #app { display: none; }
+  body.opened #app { display: block; }
+  #app iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+  #loading {
+    position: fixed; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; background: #eaf6ef; color: #0b5e3e;
+    font-size: 1.4rem; line-height: 2; text-align: center; padding: 24px;
+  }
+  #loading img { width: 84px; height: 84px; border-radius: 22px; }
+  #app .fallback {
+    position: fixed; bottom: 10px; inset-inline: 0;
+    text-align: center; font-size: .9rem; line-height: 2;
+  }
+  #app .fallback a {
+    background: rgba(255,255,255,.92); color: #0b5e3e;
+    padding: 2px 14px; border-radius: 999px; text-decoration: none;
+    border: 1px solid #cfe7d8;
+  }
+  .note { font-size: 1rem; line-height: 2; color: #33584a; margin: 18px 0 0; }
+  .box {
+    margin-top: 30px;
+    background: #fff;
+    border: 2px solid #cfe7d8;
+    border-radius: 20px;
+    padding: 16px 20px 20px;
+    text-align: right;
+  }
+  .box h2 { font-size: 1.25rem; line-height: 2; margin: 0 0 6px; color: #0b5e3e; }
+  .box ol { margin: 0; padding-right: 26px; font-size: 1.05rem; line-height: 2.1; }
+  .warn { margin-top: 22px; font-size: .95rem; line-height: 2; color: #6b7d75; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.svg" alt="">
+  <h1>اتحادِ پردیس</h1>
+  <p class="sub">پردیس میں اپنوں کا ساتھ، خوشحالی کی جانب ایک قدم<br>کمیٹی کھولنے کے لیے نیچے والا بڑا بٹن دبائیں</p>
+
+  <button class="open" id="open-button" type="button">کمیٹی کھولیں</button>
+
+  <p class="note">کوئی Gmail یا پاس ورڈ نہیں مانگا جائے گا۔<br>صرف ممبروں کا کوڈ لکھنا ہوگا۔</p>
+
+  <section class="box">
+    <h2>موبائل کی اسکرین پر آئکن لگانے کا طریقہ</h2>
+    <ol>
+      <li>اوپر تین نقطوں <b>⋮</b> والا بٹن دبائیں۔</li>
+      <li><b>Add to Home screen</b> یا <b>Install app</b> منتخب کریں۔</li>
+      <li>پھر <b>Add</b> یا <b>Install</b> دبا دیں۔</li>
+    </ol>
+    <p class="note">اس کے بعد اسکرین پر ”اتحادِ پردیس“ کا آئکن آ جائے گا۔ ہر بار صرف آئکن دبائیں اور پھر ”کمیٹی کھولیں“ والا بٹن۔</p>
+  </section>
+
+  <p class="warn">براہِ کرم یہ لنک گروپ سے باہر آگے نہ بھیجیں۔</p>
+</main>
+<section id="app" aria-label="اتحادِ پردیس کمیٹی">
+  <div id="loading" role="status">
+    <img src="icon.svg" alt="">
+    <p>کمیٹی کھل رہی ہے،<br>تھوڑا انتظار کریں…</p>
+  </div>
+  <iframe id="committee-frame" title="اتحادِ پردیس کمیٹی" loading="eager"></iframe>
+</section>
+<script>
+  var COMMITTEE_URL = 'https://script.google.com/macros/s/AKfycbz1esSfkI0r-8ucbddKg4mkD9tvX2LS5jDZT9g7wrSh6tfN6F-5sYgnukZfWXxPmwBS/exec';
+  var frame = document.getElementById('committee-frame');
+  frame.addEventListener('load', function () {
+    if (frame.src) {
+      setTimeout(function () {
+        var loading = document.getElementById('loading');
+        if (loading) loading.remove();
+      }, 2500);
+    }
+  });
+  document.getElementById('open-button').addEventListener('click', function () {
+    frame.src = COMMITTEE_URL;
+    document.body.classList.add('opened');
+    window.scrollTo(0, 0);
+  });
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+</script>
+</body>
+</html>
